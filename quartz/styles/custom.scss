@@ -10,6 +10,19 @@ body {
   --reading-width: 42.5rem;
 }
 
+.archive-bar {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--lightgray);
+  color: var(--darkgray);
+  font: 0.88rem/1.55 var(--bodyFont);
+  time { font-size: 0.8rem; color: var(--gray); }
+  a { margin-left: 0.6rem; color: var(--tertiary); }
+}
+
 .page-title a {
   font: italic 500 1.5rem/1.2 var(--headerFont);
   color: var(--dark);

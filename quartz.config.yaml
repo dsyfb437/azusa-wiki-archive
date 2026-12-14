@@ -1,15 +1,12 @@
 configuration:
   pageTitle: azusa's wiki
-  pageTitleSuffix: " · azusa's wiki"
-  enableSPA: true
+  pageTitleSuffix: " · azusa's wiki（旧版）"
+  enableSPA: false
   enablePopovers: true
-  prefetch: viewport
-  analytics:
-    provider: umami
-    host: https://stats.azusaaa.com
-    websiteId: 8d06f974-e7e2-4723-b841-f1b0ab37d78d
+  prefetch: false
+  analytics: null
   locale: zh-CN
-  baseUrl: wiki.azusaaa.com
+  baseUrl: wiki.azusaaa.com/old
   ignorePatterns:
     - private
     - .obsidian
@@ -124,7 +121,7 @@ plugins:
   - source: "@quartz-community/og-image"
     enabled: false
   - source: "@quartz-community/cname"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/canvas-page"
     enabled: false
   - source: "@quartz-community/content-page"

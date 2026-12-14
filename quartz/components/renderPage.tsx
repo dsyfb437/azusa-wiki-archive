@@ -7,7 +7,7 @@ import {
   JSResourceToScriptElement,
   StaticResources,
 } from "../util/resources"
-import { FullSlug, RelativeURL, joinSegments, normalizeHastElement } from "../util/path"
+import { FullSlug, RelativeURL, joinSegments, normalizeHastElement, resolveRelative } from "../util/path"
 import { clone } from "../util/clone"
 import { Root, Element, ElementContent } from "hast"
 import { visit } from "unist-util-visit"
@@ -355,6 +355,16 @@ export function renderPage(
   const visited = new Set<FullSlug>([slug])
   renderTranscludes(root, cfg, slug, componentData, visited)
 
+  // Nested embeds can climb above the archive when Quartz combines two relative paths.
+  // Resolve those links directly from the page that actually contains the embed.
+  visit(root, { type: "element", tagName: "a" }, ({ properties }) => {
+    const { href } = properties
+    const target = properties["data-slug"] ?? properties.dataSlug
+    if (typeof target === "string" && typeof href === "string" && /[^./]\/\.\.\//.test(href)) {
+      properties.href = resolveRelative(slug, target as FullSlug) + (href.match(/[?#].*$/)?.[0] ?? "")
+    }
+  })
+
   // Run plugin-provided tree transforms (e.g. resolving inline bases codeblocks)
   if (treeTransforms) {
     for (const transform of treeTransforms) {
@@ -401,6 +411,11 @@ export function renderPage(
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
+        <nav class="archive-bar" aria-label="版本导航">
+          <span>旧版 Wiki</span>
+          <time dateTime="2026-12-06">2026.12.06</time>
+          <a href="/" data-router-ignore>返回新版 →</a>
+        </nav>
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <Body {...componentData}>
             {[

@@ -22,7 +22,7 @@ export function RepositoryLink() {
     <a
       class="repository-link"
       title={slug}
-      href={`https://github.com/${slug}`}
+      href={`https://github.com/${slug}/tree/eb28e9ffbb58310826b779a61367eb4aa303bcac`}
       aria-label={`在 GitHub 查看 ${slug}${counts ? `，${counts.stars} 星标，${counts.forks} 个分支仓库` : ""}`}
     >
       <svg class="repository-mark" viewBox="0 0 32 32" aria-hidden="true">
